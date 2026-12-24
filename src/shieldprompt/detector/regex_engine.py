@@ -137,6 +137,7 @@ def _verhoeff_check(number: str) -> bool:
         checksum = _VERHOEFF_D[checksum][_VERHOEFF_P[index % 8][digit]]
     return checksum == 0
 
+
 def _cpf_check(number: str) -> bool:
     """Validate a Brazilian CPF using its two check digits."""
     digits = [int(d) for d in number if d.isdigit()]

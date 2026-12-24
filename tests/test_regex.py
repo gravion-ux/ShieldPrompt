@@ -402,6 +402,8 @@ def test_cpf_detection():
 def test_cpf_invalid_check_digit():
     detector = RegexDetector(entities={EntityType.CPF})
     assert len(detector.detect("CPF 529.982.247-26")) == 0
+    # The last digit fits the wrong one before it.
+    assert len(detector.detect("CPF 529.982.247-33")) == 0
 
 
 def test_cpf_repeated_digits_rejected():
